@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>KIEE | Official Linktree</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* ========== RESET & GLOBAL ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* 🔥 FIX: Menghilangkan highlight biru pada tap/klik di semua elemen */
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            padding: 24px 16px;
+            position: relative;
+        }
+        
+        /* VIDEO BACKGROUND */
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+        
+        /* OVERLAY GELAP */
+        .overlay-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 26, 0.75);
+            z-index: -1;
+        }
+        
+        /* Efek neon */
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        
+        .glow-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.08) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Animasi fade in */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-item {
+            animation: fadeInUp 0.4s ease forwards;
+            opacity: 0;
+        }
+        
+        .delay-1 { animation-delay: 0.05s; }
+        .delay-2 { animation-delay: 0.1s; }
+        .delay-3 { animation-delay: 0.15s; }
+        .delay-4 { animation-delay: 0.2s; }
+        .delay-5 { animation-delay: 0.25s; }
+        .delay-6 { animation-delay: 0.3s; }
+        .delay-7 { animation-delay: 0.35s; }
+        
+        /* Foto profil */
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #00D4FF;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+        }
+        
+        /* 🔥 FIX: Pastikan saat klik (active state) tidak ada bayangan biru */
+        .profile-img:active {
+            transform: scale(0.98);
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.5);
+            /* tidak ada outline/highlight */
+            outline: none;
+        }
+        
+        /* Nama */
+        .name {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00D4FF, #0088FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+        
+        /* Tombol besar Website Rental */
+        .btn-website {
+            background: linear-gradient(135deg, #00D4FF 0%, #0088FF 100%);
+            border-radius: 20px;
+            padding: 18px 20px;
+            text-align: center;
+            display: block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+            /* 🔥 FIX: Hilangkan outline biru saat focus/active */
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .btn-website:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+        
+        .btn-website:active {
+            transform: translateY(0);
+            /* Hilangkan efek shadow berlebih jika ada highlight biru */
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+            outline: none;
+        }
+        
+        /* 🔥 FIX: Hilangkan focus ring pada semua link & tombol untuk tampilan clean */
+        .btn-website:focus, 
+        .glass-card:focus, 
+        .social-link:focus,
+        a:focus {
+            outline: none;
+            box-shadow: none;
+        }
+        
+        .btn-website i {
+            font-size: 24px;
+            color: white;
+            margin-right: 10px;
+        }
+        
+        .btn-website span {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .btn-website small {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.8);
+            display: block;
+            margin-top: 5px;
+        }
+        
+        /* Glassmorphism card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 212, 255, 0.25);
+            border-radius: 16px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            /* 🔥 FIX: Hilangkan highlight biru pada tap */
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+            cursor: pointer;
+        }
+        
+        .glass-card:hover {
+            border-color: #00D4FF;
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+        }
+        
+        .glass-card:active {
+            transform: translateY(1px);
+            background: rgba(0, 212, 255, 0.1);
+            border-color: #00D4FF;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+            outline: none;
+        }
+        
+        .card-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .card-left i {
+            font-size: 26px;
+        }
+        
+        .card-text h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            margin: 0;
+        }
+        
+        .arrow-icon {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 12px;
+        }
+        
+        /* Section title dengan icon */
+        .section-title {
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: rgba(0, 212, 255, 0.8);
+            text-align: left;
+            margin-bottom: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-title i {
+            font-size: 14px;
+        }
+        
+        /* Sosial icon */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .social-link {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 212, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            /* 🔥 FIX: Hilangkan highlight biru */
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+        
+        .social-link i {
+            font-size: 26px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-5px);
+            border-color: #00D4FF;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+            background: rgba(0, 212, 255, 0.15);
+        }
+        
+        .social-link:active {
+            transform: translateY(0px);
+            outline: none;
+            box-shadow: 0 0 12px rgba(0, 212, 255, 0.5);
+        }
+        
+        /* Spacing */
+        .mb-4 { margin-bottom: 20px; }
+        .mb-5 { margin-bottom: 24px; }
+        .mb-6 { margin-bottom: 28px; }
+        .text-center { text-align: center; }
+        
+        .footer {
+            text-align: center;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.3);
+            padding: 20px 0 10px;
+        }
+        
+        /* 🔥 FIX tambahan: Pastikan semua elemen interaktif tidak punya outline biru di browser */
+        a, button, .glass-card, .btn-website, .social-link {
+            -webkit-tap-highlight-color: transparent !important;
+            outline: none !important;
+        }
+        
+        /* Untuk safari & mobile agar lebih halus */
+        input, textarea, a, button, div[role="button"] {
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+        }
+        
+        /* Opsional: memberi efek minimal saat active tapi tidak merusak estetika */
+        .glass-card:active .arrow-icon {
+            transform: translateX(3px);
+            transition: transform 0.1s ease;
+        }
+        
+        .btn-website:active i {
+            transform: scale(0.96);
+            transition: transform 0.05s ease;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- VIDEO BACKGROUND -->
+    <video class="video-bg" autoplay muted loop playsinline poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a1a'/%3E%3C/svg%3E">
+        <source src="https://cdn.pixabay.com/video/2023/07/17/172912-846390785_tiny.mp4" type="video/mp4">
+        <source src="https://cdn.pixabay.com/video/2022/03/30/113347-695000501_tiny.mp4" type="video/mp4">
+    </video>
+    
+    <div class="overlay-video"></div>
+    <div class="glow-effect"></div>
+    
+    <div class="container">
+        
+        <!-- ============================================= -->
+        <!-- 🖼️ FOTO PROFIL - GANTI LINK DI BAWAH INI -->
+        <!-- ============================================= -->
+        <div class="animate-item delay-1 text-center mb-4">
+            <div style="display: flex; justify-content: center; margin-bottom: 12px;">
+                <img src="https://cdn.phototourl.com/member/2026-05-25-d2789651-1509-4800-9550-70e93aefdc23.jpg" alt="KIEE" class="profile-img">
+            </div>
+        </div>
+        
+        <!-- NAMA & BIO -->
+        <div class="animate-item delay-2 text-center mb-5">
+            <h1 class="name">KIEE FAMOUS</h1>
+            <p style="color: rgba(255,255,255,0.7); font-size: 13px; margin-top: 6px;">All No Real kiee (WAJIB DI SV) + JOIN SALURAN RESMI KIEE (Hati-Hati Terhadap Clone)</p>
+        </div>
+        
+        <!-- WEBSITE RENTAL -->
+        <div class="animate-item delay-3 mb-5">
+            <div class="section-title">
+                <i class="fas fa-globe"></i>
+                <span>WEBSITE RENTAL</span>
+            </div>
+            <a href="https://kieeshoprental.vercel.app" target="_blank" class="btn-website">
+                <div>
+                    <i class="fas fa-store"></i>
+                    <span>KIEE SHOP RENTAL</span>
+                    <small>Klik untuk cek harga & ketersediaan</small>
+                </div>
+            </a>
+        </div>
+        
+        <!-- SALURAN WHATSAPP -->
+        <div class="animate-item delay-4 mb-5">
+            <div class="section-title">
+                <i class="fab fa-whatsapp"></i>
+                <span>SALURAN WHATSAPP</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="https://whatsapp.com/channel/0029VbCU3nv8V0tgTTfoB52V" target="_blank" class="glass-card">
+                    <div class="card-left">
+                        <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+                        <div class="card-text">
+                            <h4>All Testi Kiee Famous</h4>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right arrow-icon"></i>
+                </a>
+                <a href="https://whatsapp.com/channel/0029VbCq2gZJENxugs6vUW05" target="_blank" class="glass-card">
+                    <div class="card-left">
+                        <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+                        <div class="card-text">
+                            <h4>ALL INFO STOK KIEE</h4>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right arrow-icon"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- NO REAL KIEE FAMOUS -->
+        <div class="animate-item delay-5 mb-5">
+            <div class="section-title">
+                <i class="fas fa-phone-alt"></i>
+                <span>NO REAL KIEE FAMOUS</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="https://wa.me/6288808016530" target="_blank" class="glass-card">
+                    <div class="card-left">
+                        <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+                        <div class="card-text">
+                            <h4>WA REKBER & RENTAL</h4>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right arrow-icon"></i>
+                </a>
+                <a href="https://wa.me/6285174294285" target="_blank" class="glass-card">
+                    <div class="card-left">
+                        <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+                        <div class="card-text">
+                            <h4>WA STOK KIEE</h4>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right arrow-icon"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- SOSMED TIKTOK & GMAIL -->
+        <div class="animate-item delay-6 mb-4">
+            <div class="section-title">
+                <i class="fas fa-hashtag"></i>
+                <span>FOLLOW ME</span>
+            </div>
+            <div class="social-icons">
+                <a href="https://tiktok.com/@kieeotwfames_" target="_blank" class="social-link">
+                    <i class="fab fa-tiktok" style="color: #00f2ea;"></i>
+                </a>
+                <a href="mailto:hnbv7296@gmail.com" target="_blank" class="social-link">
+                    <i class="fas fa-envelope" style="color: #EA4335;"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="animate-item delay-7 footer">
+            <p>© 2025 KIEE - All Rights Reserved</p>
+        </div>
+        
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ Website KIEE Linktree siap! Highlight biru saat klik sudah dihilangkan.');
+            
+            const video = document.querySelector('.video-bg');
+            if (video) {
+                video.play().catch(function(e) {
+                    console.log('Video autoplay error:', e);
+                });
+            }
+            
+            // 🔥 FIX TAMBAHAN: Mencegah default behavior dari highlight di semua elemen interaktif
+            // Memastikan setiap elemen dengan class glass-card, btn-website, social-link tidak memiliki outline biru
+            const interactiveElements = document.querySelectorAll('.glass-card, .btn-website, .social-link, .profile-img');
+            interactiveElements.forEach(el => {
+                el.addEventListener('touchstart', function() {
+                    // Tidak perlu melakukan apa-apa, hanya untuk memastikan tidak ada highlight
+                }, { passive: true });
+                
+                // Hilangkan outline saat focus
+                el.addEventListener('focus', function(e) {
+                    e.target.style.outline = 'none';
+                });
+            });
+            
+            // Handle untuk anchor link secara global
+            const allLinks = document.querySelectorAll('a');
+            allLinks.forEach(link => {
+                link.addEventListener('mousedown', function(e) {
+                    // Mencegah efek default highlight browser jika perlu (tapi tidak mengganggu fungsi)
+                    this.style.outline = 'none';
+                });
+                link.addEventListener('blur', function() {
+                    this.style.outline = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
